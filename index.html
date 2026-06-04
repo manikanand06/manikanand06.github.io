@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Manik Anand — Senior Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --bg: #fafaf9;
+  --bg2: #f4f3f0;
+  --ink: #0f0f0e;
+  --ink2: #3a3935;
+  --muted: #8a8880;
+  --border: #e5e3de;
+  --accent: #1a56db;
+  --accent-light: #eff5ff;
+  --accent2: #0e9f6e;
+  --accent2-light: #f0fdf4;
+  --toptal: #204ecf;
+  --toptal-light: #eef2ff;
+  --gold: #d97706;
+  --gold-light: #fffbeb;
+  --card: #ffffff;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-lg: 0 4px 24px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem;
+  background: rgba(250,250,249,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+nav.scrolled { box-shadow: var(--shadow); }
+.nav-logo {
+  font-weight: 800; font-size: 1.05rem; color: var(--ink);
+  text-decoration: none; letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.nav-logo-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 0.25rem; }
+.nav-links a {
+  color: var(--muted); text-decoration: none;
+  font-size: 0.83rem; font-weight: 600;
+  padding: 0.4rem 0.85rem; border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-links a:hover { background: var(--bg2); color: var(--ink); }
+.nav-hire {
+  background: var(--ink); color: #fff !important;
+  padding: 0.45rem 1.1rem !important; border-radius: 7px !important;
+  font-weight: 700 !important;
+}
+.nav-hire:hover { background: #1a56db !important; color: #fff !important; }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 6px;
+}
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: 0.3s; }
+
+/* ── MOBILE NAV ── */
+.mobile-menu {
+  display: none; position: fixed; inset: 0; z-index: 190;
+  background: var(--bg); flex-direction: column;
+  align-items: flex-start; justify-content: center;
+  padding: 3rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 2rem; font-weight: 800;
+  color: var(--ink); text-decoration: none;
+  padding: 0.5rem 0; letter-spacing: -0.03em;
+  border-bottom: 1px solid var(--border); width: 100%;
+}
+.mob-close {
+  position: absolute; top: 1.5rem; right: 2rem;
+  background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted);
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 7rem 3rem 4rem;
+  max-width: 1300px; margin: 0 auto;
+  gap: 4rem;
+}
+.hero-left { display: flex; flex-direction: column; }
+
+.toptal-badge {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: var(--toptal-light);
+  border: 1px solid rgba(32,78,207,0.2);
+  padding: 0.45rem 1rem 0.45rem 0.7rem;
+  border-radius: 100px;
+  width: fit-content; margin-bottom: 2rem;
+  animation: fadeUp 0.5s ease both;
+}
+.toptal-badge-icon {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--toptal);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 0.6rem; font-weight: 900; letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+.toptal-badge-text {
+  font-size: 0.75rem; font-weight: 700;
+  color: var(--toptal); letter-spacing: 0.01em;
+}
+.toptal-badge-text span { font-weight: 400; color: #4b5dcf; }
+
+.hero-name {
+  font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+  font-weight: 800; letter-spacing: -0.04em;
+  line-height: 1.05; margin-bottom: 1.2rem;
+  animation: fadeUp 0.5s 0.08s ease both;
+}
+.hero-name .first { display: block; color: var(--ink); }
+.hero-name .last { display: block; color: var(--accent); }
+
+.hero-tagline {
+  font-size: 1rem; color: var(--ink2); line-height: 1.7;
+  max-width: 440px; margin-bottom: 2.5rem; font-weight: 400;
+  animation: fadeUp 0.5s 0.16s ease both;
+}
+.hero-tagline strong { color: var(--ink); font-weight: 700; }
+
+.hero-chips {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.5s 0.22s ease both;
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.35rem 0.8rem; border-radius: 100px;
+  font-size: 0.75rem; font-weight: 600; border: 1px solid;
+}
+.chip-blue  { background: var(--accent-light); color: var(--accent); border-color: rgba(26,86,219,0.2); }
+.chip-green { background: var(--accent2-light); color: var(--accent2); border-color: rgba(14,159,110,0.2); }
+.chip-gold  { background: var(--gold-light); color: var(--gold); border-color: rgba(217,119,6,0.2); }
+.chip-gray  { background: var(--bg2); color: var(--ink2); border-color: var(--border); }
+
+.hero-ctas {
+  display: flex; gap: 0.8rem; flex-wrap: wrap;
+  animation: fadeUp 0.5s 0.28s ease both;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--ink); color: #fff;
+  padding: 0.75rem 1.5rem; border-radius: 8px;
+  text-decoration: none; font-weight: 700; font-size: 0.88rem;
+  transition: background 0.15s, transform 0.15s;
+  letter-spacing: -0.01em;
+}
+.btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent; color: var(--ink);
+  padding: 0.75rem 1.5rem; border-radius: 8px;
+  text-decoration: none; font-weight: 600; font-size: 0.88rem;
+  border: 1.5px solid var(--border);
+  transition: border-color 0.15s, background 0.15s;
+}
+.btn-outline:hover { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+
+/* Hero Right */
+.hero-right {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  animation: fadeUp 0.5s 0.1s ease both;
+}
+.stat-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.stat-card-big { grid-column: span 2; display: flex; align-items: center; gap: 1.5rem; }
+.stat-num {
+  font-size: 2.4rem; font-weight: 800; letter-spacing: -0.04em;
+  line-height: 1; color: var(--ink);
+}
+.stat-num .accent { color: var(--accent); }
+.stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; font-weight: 500; line-height: 1.4; }
+.stat-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+
+.divider-v { width: 1px; background: var(--border); align-self: stretch; }
+
+/* ── TOPTAL SECTION ── */
+#toptal-section {
+  background: var(--ink);
+  padding: 5rem 3rem;
+}
+.toptal-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.toptal-badge-large {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 0.5rem 1rem 0.5rem 0.6rem;
+  border-radius: 100px; margin-bottom: 1.5rem;
+  width: fit-content;
+}
+.toptal-t {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #204ecf;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 0.7rem; font-weight: 900;
+}
+.toptal-badge-text2 { font-size: 0.8rem; font-weight: 700; color: #a5b4fc; letter-spacing: 0.05em; text-transform: uppercase; }
+.toptal-heading {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 800; color: #fff; letter-spacing: -0.03em;
+  line-height: 1.2; margin-bottom: 1.2rem;
+}
+.toptal-heading em { font-style: italic; color: #818cf8; }
+.toptal-desc { font-size: 0.95rem; color: rgba(255,255,255,0.55); line-height: 1.75; }
+.toptal-right { display: flex; flex-direction: column; gap: 1rem; }
+.toptal-point {
+  display: flex; gap: 1rem; align-items: flex-start;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px; padding: 1.2rem;
+  transition: background 0.2s;
+}
+.toptal-point:hover { background: rgba(255,255,255,0.07); }
+.tp-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 1px; }
+.tp-title { font-weight: 700; font-size: 0.9rem; color: #fff; margin-bottom: 0.15rem; }
+.tp-desc { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+/* ── SECTIONS ── */
+.section-wrap { max-width: 1100px; margin: 0 auto; padding: 5.5rem 3rem; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem; font-weight: 500;
+  color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.eyebrow::before {
+  content: ''; display: block;
+  width: 20px; height: 2px; background: var(--accent); border-radius: 2px;
+}
+.section-heading {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 800; letter-spacing: -0.035em;
+  line-height: 1.15; color: var(--ink);
+  margin-bottom: 3rem;
+}
+.section-heading em { font-style: italic; color: var(--accent); }
+
+/* ── ABOUT ── */
+#about { background: var(--bg2); }
+.about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: start; }
+.about-lead {
+  font-size: 1.1rem; font-weight: 400; color: var(--ink2);
+  line-height: 1.8; margin-bottom: 1.5rem;
+}
+.about-lead strong { color: var(--ink); font-weight: 700; }
+.about-lead .hi { color: var(--accent); font-weight: 700; }
+
+.kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.kpi-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1.1rem 1.2rem;
+  box-shadow: var(--shadow);
+}
+.kpi-val { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
+.kpi-val.green { color: var(--accent2); }
+.kpi-val.blue  { color: var(--accent); }
+.kpi-desc { font-size: 0.72rem; color: var(--muted); margin-top: 0.25rem; line-height: 1.4; font-weight: 500; }
+
+.awards-stack { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.award-row {
+  display: flex; align-items: center; gap: 0.75rem;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 0.85rem 1rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s;
+}
+.award-row:hover { transform: translateX(4px); }
+.award-emo { font-size: 1.1rem; flex-shrink: 0; }
+.award-text {}
+.award-title { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+.award-sub { font-size: 0.72rem; color: var(--muted); }
+
+/* ── SKILLS ── */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.skill-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.skill-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.skill-card-header {
+  display: flex; align-items: center; gap: 0.6rem;
+  margin-bottom: 1rem; padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.skill-card-icon { font-size: 1.1rem; }
+.skill-card-title { font-size: 0.8rem; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.pill-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pill {
+  font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.65rem;
+  border-radius: 100px; border: 1px solid;
+  font-family: 'JetBrains Mono', monospace;
+  transition: transform 0.1s;
+}
+.pill:hover { transform: scale(1.05); }
+.pill-b { background: var(--accent-light); color: #1e40af; border-color: rgba(26,86,219,0.2); }
+.pill-g { background: var(--accent2-light); color: #065f46; border-color: rgba(14,159,110,0.2); }
+.pill-r { background: #fff1f2; color: #be123c; border-color: rgba(190,18,60,0.15); }
+.pill-o { background: var(--gold-light); color: #92400e; border-color: rgba(217,119,6,0.2); }
+.pill-p { background: #f5f3ff; color: #5b21b6; border-color: rgba(91,33,182,0.15); }
+.pill-d { background: var(--bg2); color: var(--ink2); border-color: var(--border); }
+
+/* ── EXPERIENCE ── */
+#experience { background: var(--bg2); }
+.exp-layout { display: grid; grid-template-columns: 240px 1fr; gap: 0; }
+.exp-sidebar {
+  border-right: 1px solid var(--border);
+  padding-right: 2rem;
+  position: relative;
+}
+.exp-company-tab {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-bottom: 0.25rem;
+}
+.exp-company-tab.active { background: var(--accent-light); }
+.exp-company-tab.active .exp-tab-name { color: var(--accent); }
+.exp-tab-name { font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+.exp-tab-period { font-size: 0.72rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top: 0.1rem; }
+.exp-main { padding-left: 2.5rem; }
+.exp-panel { display: none; }
+.exp-panel.active { display: block; }
+.exp-role { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 0.2rem; }
+.exp-meta {
+  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.exp-co-badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.75rem; font-weight: 700;
+  padding: 0.3rem 0.7rem; border-radius: 100px;
+  background: var(--accent-light); color: var(--accent);
+  border: 1px solid rgba(26,86,219,0.2);
+}
+.exp-period-text { font-size: 0.75rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+.exp-growth {
+  font-size: 0.78rem; color: var(--muted); font-style: italic; margin-bottom: 1.5rem;
+  padding: 0.5rem 0.75rem; background: var(--bg2); border-radius: 6px;
+  border-left: 3px solid var(--accent);
+}
+.proj-list { display: flex; flex-direction: column; gap: 0.9rem; }
+.proj-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1.2rem 1.3rem;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.proj-item:hover { border-color: rgba(26,86,219,0.3); transform: translateX(3px); }
+.proj-item-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; gap: 1rem; }
+.proj-item-name { font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+.proj-item-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.65; margin-bottom: 0.75rem; }
+.stack-pills { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.stack-pill {
+  font-size: 0.65rem; padding: 0.15rem 0.5rem; border-radius: 3px;
+  background: var(--bg2); color: var(--ink2); border: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace; font-weight: 500;
+}
+
+.impact-row {
+  display: flex; gap: 0.75rem; flex-wrap: wrap;
+  margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+}
+.impact-chip {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: var(--accent2-light); border: 1px solid rgba(14,159,110,0.2);
+  border-radius: 8px; padding: 0.65rem 1rem;
+}
+.impact-val { font-size: 1.2rem; font-weight: 800; color: var(--accent2); letter-spacing: -0.02em; }
+.impact-desc { font-size: 0.7rem; color: var(--muted); font-weight: 600; line-height: 1.3; }
+
+/* ── AI FEATURED CARD ── */
+.ai-featured-card {
+  margin-top: 1.5rem;
+  background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 50%, #fef3c7 100%);
+  border: 1px solid rgba(217,119,6,0.25);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 3rem;
+  align-items: start;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+.ai-featured-card::before {
+  content: '🤖';
+  position: absolute;
+  right: -10px; top: -10px;
+  font-size: 7rem;
+  opacity: 0.06;
+  pointer-events: none;
+  line-height: 1;
+}
+.ai-featured-eyebrow {
+  font-size: 0.72rem; font-weight: 700;
+  color: var(--gold); letter-spacing: 0.1em;
+  text-transform: uppercase; margin-bottom: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+.ai-featured-title {
+  font-size: 1.45rem; font-weight: 800;
+  letter-spacing: -0.03em; line-height: 1.25;
+  color: var(--ink); margin-bottom: 1rem;
+}
+.ai-featured-desc {
+  font-size: 0.88rem; color: var(--ink2);
+  line-height: 1.7;
+}
+.ai-featured-right { display: flex; flex-direction: column; gap: 1.1rem; }
+.ai-group-label {
+  font-size: 0.68rem; font-weight: 700;
+  color: var(--gold); text-transform: uppercase;
+  letter-spacing: 0.1em; margin-bottom: 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+@media(max-width: 900px) {
+  .ai-featured-card { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem; }
+}
+
+/* ── CONTACT ── */
+#contact { text-align: center; }
+#contact .section-heading { margin-bottom: 0.75rem; }
+.contact-sub { font-size: 1rem; color: var(--muted); margin-bottom: 3rem; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.65; }
+.contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; max-width: 560px; margin: 0 auto 2rem; }
+.contact-card {
+  display: flex; align-items: center; gap: 0.75rem;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 1rem 1.1rem;
+  text-decoration: none; color: var(--ink);
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s, transform 0.15s;
+  text-align: left;
+}
+.contact-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.contact-card-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-light); flex-shrink: 0;
+}
+.contact-card-icon svg { width: 16px; height: 16px; color: var(--accent); }
+.contact-card-label { font-size: 0.68rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.contact-card-val { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+.email-cta {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: var(--accent); color: #fff;
+  padding: 1rem 2.2rem; border-radius: 10px;
+  text-decoration: none; font-weight: 700; font-size: 1rem;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 20px rgba(26,86,219,0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.email-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,86,219,0.4); }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.75rem; color: var(--muted);
+}
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--accent); }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── RESPONSIVE ── */
+@media(max-width: 1024px) {
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media(max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  #hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; gap: 2.5rem; }
+  .hero-right { grid-template-columns: repeat(2, 1fr); }
+  .hero-right .stat-card-big { grid-column: span 2; }
+  .toptal-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .exp-layout { grid-template-columns: 1fr; }
+  .exp-sidebar { border-right: none; border-bottom: 1px solid var(--border); padding-right: 0; padding-bottom: 1.5rem; margin-bottom: 2rem; display: flex; gap: 0.5rem; overflow-x: auto; }
+  .exp-company-tab { white-space: nowrap; }
+  .exp-main { padding-left: 0; }
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+  .section-wrap { padding: 4rem 1.5rem; }
+  #toptal-section { padding: 4rem 1.5rem; }
+  footer { padding: 1.2rem 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+@media(max-width: 600px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .hero-right { grid-template-columns: 1fr 1fr; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .impact-row { gap: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo"><div class="nav-logo-dot"></div>Manik Anand</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact" class="nav-hire">Hire Me</a>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mob-close" onclick="toggleMenu()">✕</button>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#skills" onclick="toggleMenu()">Skills</a>
+  <a href="#experience" onclick="toggleMenu()">Experience</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-left">
+    <div class="toptal-badge">
+      <div class="toptal-badge-icon">T</div>
+      <div class="toptal-badge-text">Toptal Network · <span>Top 3% of Professionals</span></div>
+    </div>
+    <h1 class="hero-name">
+      <span class="first">Manik</span>
+      <span class="last">Anand.</span>
+    </h1>
+    <p class="hero-tagline">
+      Senior Backend Engineer with <strong>6+ years</strong> building high-throughput assessment platforms, virtual proctoring infrastructure, and ATS middleware at scale. Currently at <strong>Aon</strong>.
+    </p>
+    <div class="hero-chips">
+      <span class="chip chip-blue">C# · .NET</span>
+      <span class="chip chip-blue">Azure Cloud</span>
+      <span class="chip chip-green">Distributed Systems</span>
+      <span class="chip chip-green">Multi-Tenant Arch</span>
+      <span class="chip chip-gold">Gen AI · RAG</span>
+      <span class="chip chip-gray">Delhi NCR · Open to work</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#experience" class="btn-primary">View My Work ↓</a>
+      <a href="mailto:infomanik.anand@gmail.com" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card stat-card-big">
+      <div>
+        <div class="stat-num"><span class="accent">6K→10K</span></div>
+        <div class="stat-label">Users/min concurrency scaled<br>67% throughput increase</div>
+      </div>
+      <div class="divider-v"></div>
+      <div>
+        <div class="stat-num">3.3%<span class="accent" style="font-size:1.5rem">→1%</span></div>
+        <div class="stat-label">Error rate driven down via<br>load testing & remediation</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔗</div>
+      <div class="stat-num">50<span class="accent">+</span></div>
+      <div class="stat-label">ATS platforms integrated via MintProxy</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">⚙️</div>
+      <div class="stat-num">95<span class="accent">%</span></div>
+      <div class="stat-label">Manual effort reduced via automation</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🌍</div>
+      <div class="stat-num">4</div>
+      <div class="stat-label">Global regions — USA, EU, KSA, China</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-num">3</div>
+      <div class="stat-label">Aon awards incl. Gold & Silver</div>
+    </div>
+  </div>
+</div>
+
+<!-- TOPTAL SECTION -->
+<section id="toptal-section">
+  <div class="toptal-inner">
+    <div>
+      <div class="toptal-badge-large">
+        <div class="toptal-t">T</div>
+        <div class="toptal-badge-text2">Toptal Network Member</div>
+      </div>
+      <h2 class="toptal-heading">Part of the world's<br><em>top 3%</em> of talent</h2>
+      <p class="toptal-desc">
+        Toptal connects the world's most demanding companies with elite freelance professionals who pass a rigorous screening process — accepted by fewer than 3% of applicants. Being part of this network is a mark of proven, battle-tested expertise that companies trust for their most critical projects.
+      </p>
+    </div>
+    <div class="toptal-right">
+      <div class="toptal-point">
+        <div class="tp-icon">🎯</div>
+        <div>
+          <div class="tp-title">Rigorous Vetting</div>
+          <div class="tp-desc">Passed multi-stage screening covering language, personality, technical skills, and live problem-solving under pressure.</div>
+        </div>
+      </div>
+      <div class="toptal-point">
+        <div class="tp-icon">🌐</div>
+        <div>
+          <div class="tp-title">Trusted by Global Enterprises</div>
+          <div class="tp-desc">Toptal professionals work with the world's most demanding clients — from Fortune 500s to fast-scaling startups.</div>
+        </div>
+      </div>
+      <div class="toptal-point">
+        <div class="tp-icon">⚡</div>
+        <div>
+          <div class="tp-title">Battle-Tested Expertise</div>
+          <div class="tp-desc">Proven ability to deliver high-quality, scalable solutions in distributed systems, backend architecture, and cloud engineering.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="eyebrow">About Me</div>
+    <h2 class="section-heading">Engineer. Leader. <em>Builder.</em></h2>
+    <div class="about-grid reveal">
+      <div>
+        <p class="about-lead">I'm a <strong>Senior IT Specialist at Aon</strong>, leading backend engineering for large-scale assessment & virtual proctoring platforms deployed across <span class="hi">4 global regions</span>.</p>
+        <p class="about-lead">My expertise lies in <strong>C#, ASP.NET Core (.NET 6/.NET 10)</strong>, distributed systems, and secure integrations — with end-to-end ownership of critical production services.</p>
+        <p class="about-lead">I've developed <strong>LLM-driven capabilities</strong> using RAG pipelines and integrated OpenAI, Google, and Anthropic APIs to power intelligent assessment analytics. I also lead weekly technical knowledge-sharing sessions, mentor teams, and drive agile delivery.</p>
+        <div class="awards-stack">
+          <div class="award-row"><div class="award-emo">🥇</div><div class="award-text"><div class="award-title">Aon Star Gold Award</div><div class="award-sub">Configurable Report Builder Projects</div></div></div>
+          <div class="award-row"><div class="award-emo">🥈</div><div class="award-text"><div class="award-title">Aon Star Silver Award · 2025</div><div class="award-sub">AI Innovation & Knowledge Sharing Initiative</div></div></div>
+          <div class="award-row"><div class="award-emo">⭐</div><div class="award-text"><div class="award-title">Differential Contributor Award · 2022</div><div class="award-sub">Outstanding Performance & Impact at Aon</div></div></div>
+          <div class="award-row"><div class="award-emo">📜</div><div class="award-text"><div class="award-title">CodeChef DSA Certification · 2018</div><div class="award-sub">Certified Data Structures & Algorithms Program</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-val blue">6+</div><div class="kpi-desc">Years of professional engineering experience</div></div>
+          <div class="kpi-card"><div class="kpi-val green">67%</div><div class="kpi-desc">Increase in platform throughput (6K→10K u/min)</div></div>
+          <div class="kpi-card"><div class="kpi-val blue">50+</div><div class="kpi-desc">ATS platforms integrated via middleware</div></div>
+          <div class="kpi-card"><div class="kpi-val green">95%</div><div class="kpi-desc">Manual effort reduced through automation</div></div>
+          <div class="kpi-card"><div class="kpi-val blue">19+</div><div class="kpi-desc">Service endpoints built for ATS integration</div></div>
+          <div class="kpi-card"><div class="kpi-val green">8.37</div><div class="kpi-desc">CGPA — B.Tech. CSE, LPU (2019)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap">
+    <div class="eyebrow">Skills</div>
+    <h2 class="section-heading">Technical <em>Expertise</em></h2>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <div class="skill-card-header"><span class="skill-card-icon">💻</span><span class="skill-card-title">Languages & Frameworks</span></div>
+        <div class="pill-list">
+          <span class="pill pill-b">C#</span><span class="pill pill-b">ASP.NET Core</span><span class="pill pill-b">.NET 6</span><span class="pill pill-b">.NET 10</span><span class="pill pill-b">Web API</span><span class="pill pill-b">React</span><span class="pill pill-b">Node.js</span><span class="pill pill-b">Angular</span><span class="pill pill-d">DSA</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header"><span class="skill-card-icon">☁️</span><span class="skill-card-title">Cloud & DevOps</span></div>
+        <div class="pill-list">
+          <span class="pill pill-g">Microsoft Azure</span><span class="pill pill-g">App Services</span><span class="pill pill-g">Blob Storage</span><span class="pill pill-g">Azure CDN</span><span class="pill pill-g">Azure DevOps</span><span class="pill pill-g">CI/CD</span><span class="pill pill-g">MinIO</span><span class="pill pill-g">GCS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header"><span class="skill-card-icon">🏗️</span><span class="skill-card-title">Architecture</span></div>
+        <div class="pill-list">
+          <span class="pill pill-p">Distributed Systems</span><span class="pill pill-p">Multi-Tenant</span><span class="pill pill-p">Microservices</span><span class="pill pill-p">Async-First</span><span class="pill pill-p">MVC</span><span class="pill pill-p">WebRTC</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header"><span class="skill-card-icon">🗄️</span><span class="skill-card-title">Databases & Caching</span></div>
+        <div class="pill-list">
+          <span class="pill pill-b">SQL Server</span><span class="pill pill-b">Redis</span><span class="pill pill-b">In-Memory Cache</span><span class="pill pill-b">Read Replicas</span><span class="pill pill-b">EPPlus</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header"><span class="skill-card-icon">🔐</span><span class="skill-card-title">Security & Observability</span></div>
+        <div class="pill-list">
+          <span class="pill pill-r">JWT</span><span class="pill pill-r">OAuth2</span><span class="pill pill-r">HMAC</span><span class="pill pill-r">AES Encryption</span><span class="pill pill-r">GDPR</span><span class="pill pill-r">OpenTelemetry</span><span class="pill pill-r">Grafana</span><span class="pill pill-r">Serilog</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-header"><span class="skill-card-icon">🔌</span><span class="skill-card-title">APIs & Integration</span></div>
+        <div class="pill-list">
+          <span class="pill pill-b">REST APIs</span><span class="pill pill-b">Swagger/OpenAPI</span><span class="pill pill-b">ATS Integrations</span><span class="pill pill-b">Middleware Design</span><span class="pill pill-b">JMeter</span><span class="pill pill-b">Oha</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI FEATURED CARD -->
+    <div class="ai-featured-card reveal">
+      <div class="ai-featured-left">
+        <div class="ai-featured-eyebrow">🤖 Generative &amp; Agentic AI</div>
+        <h3 class="ai-featured-title">Building intelligent systems<br>with modern AI stacks</h3>
+        <p class="ai-featured-desc">Hands-on experience integrating LLMs, building agentic pipelines, and shipping production AI features — from RAG-based backends to multi-model orchestration.</p>
+      </div>
+      <div class="ai-featured-right">
+        <div class="ai-skill-group">
+          <div class="ai-group-label">LLM Providers & APIs</div>
+          <div class="pill-list">
+            <span class="pill pill-o">OpenAI API</span>
+            <span class="pill pill-o">Anthropic API (Claude)</span>
+            <span class="pill pill-o">Google Gemini API</span>
+          </div>
+        </div>
+        <div class="ai-skill-group">
+          <div class="ai-group-label">Agentic AI</div>
+          <div class="pill-list">
+            <span class="pill pill-o">Agentic Pipelines</span>
+            <span class="pill pill-o">Multi-Agent Orchestration</span>
+            <span class="pill pill-o">Tool Use / Function Calling</span>
+            <span class="pill pill-o">AI Workflow Automation</span>
+          </div>
+        </div>
+        <div class="ai-skill-group">
+          <div class="ai-group-label">RAG & Knowledge Systems</div>
+          <div class="pill-list">
+            <span class="pill pill-o">RAG Pipelines</span>
+            <span class="pill pill-o">Vector Search</span>
+            <span class="pill pill-o">Embedding Models</span>
+            <span class="pill pill-o">Context Window Management</span>
+          </div>
+        </div>
+        <div class="ai-skill-group">
+          <div class="ai-group-label">Prompting & Evaluation</div>
+          <div class="pill-list">
+            <span class="pill pill-o">Prompt Engineering</span>
+            <span class="pill pill-o">Chain-of-Thought</span>
+            <span class="pill pill-o">Few-Shot Prompting</span>
+            <span class="pill pill-o">AI Output Evaluation</span>
+          </div>
+        </div>
+        <div class="ai-skill-group">
+          <div class="ai-group-label">Applied in Production</div>
+          <div class="pill-list">
+            <span class="pill pill-o">Assessment Analytics AI</span>
+            <span class="pill pill-o">AI-Powered Reporting</span>
+            <span class="pill pill-o">LLM Backend Integration (C#)</span>
+            <span class="pill pill-o">Knowledge Sharing (Aon Silver Award)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap">
+    <div class="eyebrow">Experience</div>
+    <h2 class="section-heading">Where I've <em>built</em></h2>
+    <div class="exp-layout reveal">
+      <div class="exp-sidebar">
+        <div class="exp-company-tab active" onclick="switchTab('aon', this)">
+          <div class="exp-tab-name">Aon / CoCubes</div>
+          <div class="exp-tab-period">Jan 2021 – Present</div>
+        </div>
+      </div>
+      <div class="exp-main">
+
+        <!-- AON PANEL -->
+        <div class="exp-panel active" id="panel-aon">
+          <div class="exp-role">Senior IT Specialist</div>
+          <div class="exp-meta">
+            <span class="exp-co-badge">🏢 Aon / CoCubes</span>
+            <span class="exp-period-text">Jan 2021 – Present · Gurugram</span>
+          </div>
+          <div class="exp-growth">Growth Path: Associate SWE (Jan'21) → Software Engineer (Jan'22) → Sr. IT Specialist (Jul'24)</div>
+
+          <div class="proj-list">
+            <div class="proj-item">
+              <div class="proj-item-header">
+                <div class="proj-item-name">🌐 EITS Virtual Proctoring Platform</div>
+              </div>
+              <div class="proj-item-desc">Designed a multi-tenant proctoring platform across USA, Europe, KSA & China with CDN rollouts. Built WebRTC live monitoring with ICE signaling, HMAC-secured validation, Azure Blob video capture with SAS access, and hybrid Redis + in-memory caching. Integrated OpenTelemetry, Serilog, and JWT auth. Led a team of 3 across sprint cycles.</div>
+              <div class="stack-pills">
+                <span class="stack-pill">C#</span><span class="stack-pill">.NET 6</span><span class="stack-pill">Razor Pages</span><span class="stack-pill">MS SQL</span><span class="stack-pill">Azure</span><span class="stack-pill">Redis</span><span class="stack-pill">WebRTC</span>
+              </div>
+            </div>
+            <div class="proj-item">
+              <div class="proj-item-header">
+                <div class="proj-item-name">⚙️ Assessment Proctoring Back-end Suite</div>
+              </div>
+              <div class="proj-item-desc">Built 4 high-throughput background processors: parallel face detection via Python ML APIs, violation scoring (screen switch, rapid answering, device anomalies), parallel result dispatch with retries, and GDPR-aligned PII cleanup across SQL Server & Azure Blob. Applied Parallel.ForEach, ConcurrentDictionary, and horizontal scaling.</div>
+              <div class="stack-pills">
+                <span class="stack-pill">.NET 10</span><span class="stack-pill">C#</span><span class="stack-pill">Redis</span><span class="stack-pill">Azure Blob</span><span class="stack-pill">OpenTelemetry</span><span class="stack-pill">Azure DevOps</span>
+              </div>
+            </div>
+            <div class="proj-item">
+              <div class="proj-item-header">
+                <div class="proj-item-name">🔗 MintProxy 2.0 — ATS Integration Middleware</div>
+              </div>
+              <div class="proj-item-desc">Middleware proxy connecting 50+ ATS platforms (Greenhouse, iCIMS, Workday, SmartRecruiters, Talentsoft, Cornerstone, Oleeo…) with assessment systems. Multi-mode auth: JWT, OAuth2, Basic, AES-encrypted tokens. 19+ service endpoints with async-first layered architecture, Swagger docs, and OpenTelemetry metrics.</div>
+              <div class="stack-pills">
+                <span class="stack-pill">ASP.NET Core</span><span class="stack-pill">.NET 10</span><span class="stack-pill">C# 14</span><span class="stack-pill">Redis</span><span class="stack-pill">SQL Server</span><span class="stack-pill">JWT/OAuth2</span><span class="stack-pill">Node.js</span>
+              </div>
+            </div>
+            <div class="proj-item">
+              <div class="proj-item-header">
+                <div class="proj-item-name">📊 AAS Data Extractor — Analytics API</div>
+              </div>
+              <div class="proj-item-desc">Role-based extraction APIs with AES-encrypted header auth across 4 tiers. Async Excel generation (EPPlus) with Azure Blob upload. 3-tier SQL strategy (primary + read-only replica + stats DB) with in-memory caching for optimized performance.</div>
+              <div class="stack-pills">
+                <span class="stack-pill">ASP.NET Core</span><span class="stack-pill">.NET 10</span><span class="stack-pill">SQL Server</span><span class="stack-pill">Azure Blob</span><span class="stack-pill">React</span>
+              </div>
+            </div>
+            <div class="proj-item">
+              <div class="proj-item-header">
+                <div class="proj-item-name">🔒 Secure Assessment Browser (SAB)</div>
+              </div>
+              <div class="proj-item-desc">Desktop proctoring application using global keyboard hooks and process kill-lists to prevent exam tampering. HMAC-based REST auth, server-controlled config, pre-check diagnostics, and remote audit trail logging.</div>
+              <div class="stack-pills">
+                <span class="stack-pill">C#</span><span class="stack-pill">.NET Framework</span><span class="stack-pill">Windows Forms</span>
+              </div>
+            </div>
+            <div class="proj-item">
+              <div class="proj-item-header">
+                <div class="proj-item-name">⚡ Platform & Performance Engineering</div>
+              </div>
+              <div class="proj-item-desc">Created PoCs for multi-storage abstraction across MinIO, GCS, and Azure Storage. Conducted load/stress testing with Oha and JMeter. Implemented and optimized CDN for static/media assets across global regions. Developed automation tools (bulk PDF downloader, background mailers, SIP scripts) reducing manual effort by 95%.</div>
+              <div class="stack-pills">
+                <span class="stack-pill">JMeter</span><span class="stack-pill">Oha</span><span class="stack-pill">MinIO</span><span class="stack-pill">GCS</span><span class="stack-pill">Azure CDN</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="impact-row">
+            <div class="impact-chip">
+              <div>
+                <div class="impact-val">67%</div>
+                <div class="impact-desc">Throughput increase<br>6K → 10K users/min</div>
+              </div>
+            </div>
+            <div class="impact-chip">
+              <div>
+                <div class="impact-val">↓69%</div>
+                <div class="impact-desc">Error rate drop<br>3.3% → 1.02%</div>
+              </div>
+            </div>
+            <div class="impact-chip">
+              <div>
+                <div class="impact-val">50+</div>
+                <div class="impact-desc">ATS systems<br>integrated</div>
+              </div>
+            </div>
+            <div class="impact-chip">
+              <div>
+                <div class="impact-val">95%</div>
+                <div class="impact-desc">Manual effort<br>eliminated</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="eyebrow" style="justify-content:center">Contact</div>
+    <h2 class="section-heading">Let's <em>work</em> together</h2>
+    <p class="contact-sub">Open to Senior Software Engineer and Tech Lead roles in Hyderabad, Bengaluru, or Delhi NCR. Available for freelance via Toptal.</p>
+    <div class="contact-grid reveal">
+      <a href="mailto:infomanik.anand@gmail.com" class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div><div class="contact-card-label">Email</div><div class="contact-card-val">infomanik.anand@gmail.com</div></div>
+      </a>
+      <a href="tel:+919430036534" class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div><div class="contact-card-label">Phone</div><div class="contact-card-val">+91 9430036534</div></div>
+      </a>
+      <a href="https://linkedin.com/in/" target="_blank" class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div><div class="contact-card-label">LinkedIn</div><div class="contact-card-val">Connect with me</div></div>
+      </a>
+      <a href="https://github.com/" target="_blank" class="contact-card">
+        <div class="contact-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </div>
+        <div><div class="contact-card-label">GitHub</div><div class="contact-card-val">View my code</div></div>
+      </a>
+    </div>
+    <div style="margin-top:2rem">
+      <a href="mailto:infomanik.anand@gmail.com" class="email-cta">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Say Hello
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Manik Anand · Gurugram, Haryana</span>
+  <span>Built for opportunities · <a href="https://toptal.com" target="_blank">Toptal Network</a> · Open to work</span>
+</footer>
+
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Experience tabs
+  function switchTab(id, el) {
+    document.querySelectorAll('.exp-company-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.exp-panel').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('panel-' + id).classList.add('active');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
